@@ -1,0 +1,525 @@
+	* {
+		margin: 0px;
+		padding: 0px;
+	}
+	html {
+		width: 100%;
+		height: 100%;
+	}
+	body {
+		width: 100%;
+		height: 100%;
+		text-align:center;
+		/*background: #082F6D;*/
+		background: linear-gradient(to bottom, #5592F2, #051D42);
+		background-size: cover;
+		background-attachment: fixed;
+	}
+	a {
+		font: 16px 'Tahoma';
+		display: block;
+		color: #FFF;
+		/*text-shadow: 1px 1px 1px #AAA;*/
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+	h1 {
+		font: 36px 'Tahoma';
+		padding: 15px;
+	}
+	h2 {
+		font: 28px 'Tahoma';
+		padding: 15px;
+	}
+	h3 {
+		font: 24px 'Tahoma';
+		padding: 15px;
+	}
+	
+	
+	.full-box{
+		width: 90%;
+		height: 90%;
+		border-radius: 15px;
+		background-color: #fff;
+		padding: 5%;
+		text-align: left;
+	}
+	
+	#timesup {
+		display: none;
+		text-align:center;
+		font: 300px 'Tahoma';
+		color: #FFF;
+		position:absolute;
+		width: 100%;
+		height: 100%;
+		background-color:#000;
+	}
+	#alertBox{
+		display: none;
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		text-align: center;
+		padding-top: 20%;
+		background-color:rgba(0, 0, 0, 0.5);
+	}
+	#alertBoxHeader {
+		color: #FFF;
+	}
+	#alertBoxContent{
+		color: #FFF;
+	}
+	#start {
+		text-align:center;
+		height: 100%;
+		width: 100%;
+	}
+	.rules-text{
+		padding: 20px	;
+		text-align: justify;
+	}
+	#center {
+		clear:both;
+		margin: 0 auto;
+		width: 900px;
+		min-height: 300px;
+		text-align: center;
+	}
+	#logo {
+		width: 900px;
+		height: 200px;
+		background-image:url(images/logo.png);
+	}
+	#gameboard {
+		display:none;
+		height: 100%;
+		width: 100%;
+	}
+	#main {
+		width: 1266px;
+		min-height: 200px;
+		margin: 0 auto;
+		text-align:center;
+	}
+	
+	#time {
+		font: 60px 'Tahoma';
+		color: #FFF;
+		text-shadow: 2px 3px 1px #000;
+	}
+	/*#gameboardTable {
+		background-color:#EEE;
+		padding: 10px;
+		border-radius: 30px;
+		border: 3px solid #000;
+		border-spacing: 0px;
+	}
+	*/
+	#gameboardGrid {
+		display: grid;
+		grid-template-columns: repeat(12, 100px);
+		grid-template-rows: repeat(4, 120px) auto;
+		background-color: #EEE;
+		padding: 10px;
+		border-radius: 30px;
+		border: 3px solid #000;
+		width: fit-content;
+		margin: 0 auto;
+	}
+
+	#cell {
+		grid-column: 2 / 12;
+		grid-row: 5; 
+		/*display: flex;*/
+		width: 100%;
+		/*align-items: center;*/
+		/*justify-content: center;*/
+	}
+
+	/*#board{
+		display: grid;
+	}*/
+	.cell {
+		width: 100px;
+		height:120px;
+		border-style: solid;
+		border-width: 0px 2px 0px 2px;
+	}
+	.btlr {
+		border-top-left-radius: 30px;
+  		border-width: 2px 0px 0px 2px;
+	}
+	.btrr {
+		border-top-right-radius: 30px;
+  		border-width: 2px 2px 0px 0px;
+	}
+	.bblr {
+		border-bottom-left-radius: 30px;
+  		border-width: 0px 0px 2px 2px;
+	}
+	.bbrr {
+		border-bottom-right-radius: 30px;
+  		border-width: 0px 2px 2px 0px;
+	}
+	.endcell {
+		border-bottom-right-radius: 30px;
+		border-bottom-left-radius: 30px;
+  		border-width: 0px 2px 2px 2px;
+	}
+	.r {
+		background-color:#449;
+		background-image:url(images/r.png);
+	}
+	.k {
+		background-color:#494;
+		background-image:url(images/k.png);
+	}
+	.m{
+		background-color:#944;
+		background-image:url(images/m.png);
+	}
+	.finish {
+		background-image:url(images/finish.png);
+	}
+	.mobile {
+		display: none;
+	}
+	.control {
+		height: 100px;
+		width: 1000px;
+	}
+	.control-button{
+		display: block;
+		font: 20px 'Tahoma';
+		color: #000;
+		padding: 10px;	
+		margin: 0px;
+		border-radius: 10px;
+		cursor:pointer;
+		text-decoration: none;
+		border: 3px solid rgba(0, 0, 0, 0.25);
+	}
+	.control-button:hover {
+		border: 3px solid rgba(0, 0, 0, 1.0);
+	}
+	 #plyCntButBox {
+		height: 100px;
+		width: 100%;
+		padding: 10px;
+		float: left;
+	 }
+	.plyCntBut {
+		display: inline-block;
+		float:left;
+		width: 170px;
+		height: 60px;
+		background-color:#222;
+		margin: 5px;
+		padding-top: 15px;
+		border-radius: 20px;
+		border: 3px solid black;
+		cursor:pointer;
+		background-image:url(images/plycntbut.png);
+		font: 35px 'Tahoma';
+		color:#FFF;
+		text-align:center;
+		text-shadow: 2px 3px 2px #000;
+	}
+	.plyCntBut:hover {
+		opacity: 0.5;
+	}
+	.fail {
+		float: right;
+	}
+	#new-crd-btn {
+		float:left;
+		width: 170px;
+		background-color:#222;
+		margin: 15px;
+		border-radius: 20px;
+		border: 3px solid black;
+		cursor:pointer;
+		background-image:url(images/plycntbut.png);
+		font: 35px 'Tahoma';
+		color:#FFF;
+		text-align:center;
+		text-shadow: 2px 3px 2px #000;
+	}
+	#new-crd-btn:hover {
+		opacity: 0.75;
+	}
+	#card {
+		float:left;
+		width: 300px;
+		height: 70px;
+		background-color:#DDD;
+		margin: 15px;
+		text-align:left;
+		border-radius: 20px;
+		border: 1px solid #BBB;
+	}
+	#word {
+		position:absolute;
+		font: 20px 'Tahoma';
+		margin: 20px;
+	}
+	#showBut,#goBut{
+		display: inline;
+		font: 35px 'Tahoma';
+		margin-top: 15px;
+		border-radius: 20px;
+	}
+	
+	#cardLayer {
+		top: 0px;
+		left: 0px;
+		position:relative;
+		min-width: 300px;
+		height: 70px;
+		background-color:#DDD;
+		border-radius: 20px;
+		border: 1px solid #CCC;
+	}
+	.figure {
+		width: 43px;
+		height: 53px;
+		margin: 2px;
+		border-radius: 10px;
+		float:left;
+		-webkit-background-size: 43px 53px;
+		background-size: 43px 53px;
+	}
+	.yellow {
+		background-image:url(images/yellow.png);
+	}
+	.blue {
+		background-image:url(images/blue.png);
+	}
+	.green {
+		background-image:url(images/green.png);
+	}
+	.red {
+		background-image:url(images/red.png);
+	}
+	.yellow-c {
+		background-color: yellow;
+	}
+	.blue-c {
+		background-color: blue;
+	}
+	.red-c {
+		background-color: red;
+	}
+	.green-c {
+		background-color: green;
+	}
+	
+	#startBut {
+		font: 30px 'Tahoma';
+		color: white;
+		margin: 20px;
+		padding: 20px;
+		border-radius: 20px;
+		/*background: #005C97;*/
+		background: linear-gradient(to top, #005C97, #051D42);
+		outline: none;
+		cursor: pointer;
+	}
+	#startBut:hover { 
+		/*outline: none;*/
+	}
+
+	#availableFigures {
+		text-align:center;
+		margin: 0 auto;
+		padding: 9px;
+		width: 200px;
+		height: 60px;
+		border-radius: 10px;
+	}
+	.choose {
+		cursor: pointer;
+	}
+	.choose:hover {
+		opacity: 0.5;
+	}
+
+	#reservedFigures {
+		text-align:center;
+		margin: 0 auto;
+		padding: 9px;
+		width: 200px;
+		height: 60px;
+		border-radius: 10px;
+		border: 3px solid #BBB;
+	}
+	#reservedFigures .figure:hover {
+		opacity: 0.5;
+		cursor: pointer;
+	}
+
+	.secondary-button {
+		font: 16px 'Tahoma';
+		background-color: grey;
+		color: #FFF;
+		text-decoration: none;
+		max-width: 200px;
+		padding: 10px;
+		margin: 5px;
+		border-radius: 5px;
+		cursor:pointer;
+		border: 1px solid rgba(0, 0, 0, 1.0);
+	}
+	.secondary-button:hover {
+		color: #FFF;
+		border: 1px solid rgba(255, 255, 255, 1.0);
+		text-decoration: none;
+	}
+
+@media only screen and (max-width: 900px) {
+	#timesup {
+		display: none;
+		text-align:center;
+		font: 30px 'Tahoma';
+		color: #FFF;
+		position:absolute;
+		width: 100%;
+		height: 100%;
+		background-color:#000;
+	}
+	#center {
+		width: 100%;
+		height: 100%;
+	}
+	#logo {
+		width: 100%;
+		height: 100px;
+		background-image:url(images/logo.png);
+		background-size: contain;
+		background-repeat: no-repeat;
+		background-position: center center;
+	}
+	.mobile {
+		width: 100%;
+		display: block;
+		text-align: center;
+		padding: 0; 
+		margin: 0;
+	}
+	.no-mobile {
+		display: none;
+	}
+	#main {
+		width: 100%;
+	}
+	/*
+	#gameboardTable {
+		width: 90%;
+		height: 100%;
+		padding: 5%; 
+		margin: 5%;
+	}
+	*/
+	#gameboardGrid {
+		/*display: block;*/
+		width: 90%;
+		height: auto;
+		padding: 5%;
+		margin: 5% auto;
+	}
+
+	#mobile-teams {
+		text-align: center;
+		padding: 0; 
+		margin: 0 auto;
+	}
+	#mobile-teams-box {
+		width: 100%;
+		text-align: center;
+		padding: 0;
+		margin: 0;
+	}
+	.mobile-team {
+		text-align: center;
+		position: relative;
+	}
+	.mob-cnt {
+		position: relative;
+		top: 20px;
+		font-size: 34px;
+		color: #FFF;
+		margin-top: 30px;
+	}
+	.control {
+		width: 100%;
+		height: 100%;
+		padding: 1%; 
+		margin: 0;
+	}
+	#new-crd-btn {
+		width: 100%;
+		float: none;
+		margin: 0;
+	}
+	#card {
+		float: none;
+		width: 100%;
+		height: 70px;
+		background-color:#DDD;
+		margin: 0px;
+		text-align:left;
+		border-radius: 20px;
+		border: 1px solid #BBB;
+	}
+	#word {
+		position:absolute;
+		font: 20px 'Tahoma';
+		margin: 20px;
+	}
+	#cardLayer {
+		top: 0px;
+		left: 0px;
+		position: relative;
+		min-width: 100px;
+		height: 70px;
+		background-color:#DDD;
+		border-radius: 20px;
+		border: 1px solid #CCC;
+	}
+	#playerControl {
+		width: 100%;
+		clear: both;
+		padding: 0; 
+		margin: 0;
+	}
+	#plyCntButBox {
+	 	clear: both;
+		width: 100%;
+		height: 210px;
+		padding: 0; 
+		margin: 0;
+	 }
+	.plyCntBut {
+		float: left;
+		width: 45%;
+		margin: 1%;
+	}
+	#goBut {
+		width: 100%;
+		margin: 0;
+		margin-top: 20px;
+		background-color: limegreen;
+		color: #FFF;
+	}
+	.fail {
+		float: left;
+		width: 100%;
+		margin: 0;
+		margin-top: 20px;
+	}
+}
